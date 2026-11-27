@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, MessageCircle, BookOpen } from "lucide-react";
 import { HeroStagger, HeroItem, FadeIn } from "@/components/home/motion";
@@ -34,6 +34,40 @@ const bentoConfig: BentoCfg[] = [
   { span: "lg:col-span-2", featured: true },   // 5 — Produtividade
   { span: "lg:col-span-2", featured: true },   // 6 — Espiritualidade
 ];
+
+
+function EnfaseDuasPalavras({
+  texto,
+  indices = [0, 1],
+  className = "",
+  as: Tag = "h2",
+}: {
+  texto: string;
+  indices?: number[];
+  className?: string;
+  as?: "h1" | "h2" | "h3";
+}) {
+  const palavras = texto.trim().split(/\s+/);
+  const destaque = new Set(indices);
+
+  return (
+    <Tag
+      className={`text-foreground ${className}`}
+      style={{ fontFamily: "var(--font-fraunces)", fontWeight: 500 }}
+    >
+      {palavras.map((palavra, idx) => (
+        <span key={`${palavra}-${idx}`}>
+          {destaque.has(idx) ? (
+            <span className="italic text-accent">{palavra}</span>
+          ) : (
+            <span>{palavra}</span>
+          )}
+          {idx < palavras.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </Tag>
+  );
+}
 
 export default function Home() {
   const artigoDaSemana = getRecentArtigos(1)[0];
@@ -133,12 +167,12 @@ export default function Home() {
             <p className="text-xs uppercase tracking-[0.25em] text-primary mb-4">
               Por onde começar
             </p>
-            <h2
-              className="text-3xl md:text-4xl text-foreground mb-4"
-              style={{ fontFamily: "var(--font-fraunces)", fontWeight: 500 }}
-            >
-              O que te trouxe aqui?
-            </h2>
+            <EnfaseDuasPalavras
+              as="h2"
+              texto="O que te trouxe aqui?"
+              indices={[2, 3]}
+              className="text-3xl md:text-4xl mb-4"
+            />
             <p className="text-muted-foreground leading-relaxed">
               Cada contexto reúne textos e práticas que conversam com uma dor,
               uma pergunta ou um momento da vida. Comece pela epígrafe — e
@@ -221,14 +255,14 @@ export default function Home() {
                         imgRight ? "md:order-1" : "md:order-2"
                       }`}
                     >
-                      <h3
-                        className={`text-foreground mb-2 group-hover:text-primary transition-colors ${
+                      <EnfaseDuasPalavras
+                        as="h3"
+                        texto={ctx.label}
+                        indices={[0, 1]}
+                        className={`mb-2 group-hover:text-accent transition-colors ${
                           cfg.featured ? "text-xl md:text-2xl" : "text-lg"
                         }`}
-                        style={{ fontFamily: "var(--font-fraunces)", fontWeight: 500 }}
-                      >
-                        {ctx.label}
-                      </h3>
+                      />
                       <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-3">
                         {ctx.description}
                       </p>
@@ -258,12 +292,12 @@ export default function Home() {
               <p className="text-xs uppercase tracking-[0.25em] text-primary mb-4">
                 Publicação da semana
               </p>
-              <h2
-                className="text-3xl md:text-4xl text-foreground mb-12"
-                style={{ fontFamily: "var(--font-fraunces)", fontWeight: 500 }}
-              >
-                Para começar a ler.
-              </h2>
+              <EnfaseDuasPalavras
+                as="h2"
+                texto="Para começar a ler."
+                indices={[2, 3]}
+                className="text-3xl md:text-4xl mb-12"
+              />
             </FadeIn>
 
             <div className="grid md:grid-cols-2 gap-8">
@@ -276,12 +310,12 @@ export default function Home() {
                   <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">
                     Publicação · {artigoDaSemana.contextLabels[0]}
                   </p>
-                  <h3
-                    className="text-2xl md:text-3xl text-foreground mb-4 group-hover:text-primary transition-colors leading-snug"
-                    style={{ fontFamily: "var(--font-fraunces)", fontWeight: 500 }}
-                  >
-                    {artigoDaSemana.title}
-                  </h3>
+                  <EnfaseDuasPalavras
+                    as="h3"
+                    texto={artigoDaSemana.title}
+                    indices={[0, 1]}
+                    className="text-2xl md:text-3xl mb-4 group-hover:text-accent transition-colors leading-snug"
+                  />
                   <p className="text-base text-muted-foreground leading-relaxed mb-4 line-clamp-4">
                     {artigoDaSemana.summary}
                   </p>
@@ -302,12 +336,12 @@ export default function Home() {
                     <p className="text-xs uppercase tracking-[0.2em] text-accent mb-3">
                       Da Caixa de Ferramentas · para fazer agora
                     </p>
-                    <h3
-                      className="text-2xl md:text-3xl text-foreground mb-4 group-hover:text-accent transition-colors leading-snug"
-                      style={{ fontFamily: "var(--font-fraunces)", fontWeight: 500 }}
-                    >
-                      {praticaCoerente.title}
-                    </h3>
+                    <EnfaseDuasPalavras
+                      as="h3"
+                      texto={praticaCoerente.title}
+                      indices={[0, 1]}
+                      className="text-2xl md:text-3xl mb-4 group-hover:text-accent transition-colors leading-snug"
+                    />
                     <p className="text-base text-muted-foreground leading-relaxed mb-4 line-clamp-4">
                       {praticaCoerente.summary}
                     </p>
@@ -339,12 +373,12 @@ export default function Home() {
                 className="group glass-card lift-on-hover rounded-xl block p-8 h-full"
               >
                 <BookOpen size={28} className="text-primary mb-4" />
-                <h3
-                  className="text-2xl text-foreground mb-3 group-hover:text-primary transition-colors"
-                  style={{ fontFamily: "var(--font-fraunces)", fontWeight: 500 }}
-                >
-                  Caminhos do Autoconhecimento
-                </h3>
+                <EnfaseDuasPalavras
+                  as="h3"
+                  texto="Caminhos do Autoconhecimento"
+                  indices={[0, 2]}
+                  className="text-2xl mb-3 group-hover:text-accent transition-colors"
+                />
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   Uma reunião dos meus principais artigos publicados ao longo de
                   mais de uma década de prática clínica. Download gratuito.
