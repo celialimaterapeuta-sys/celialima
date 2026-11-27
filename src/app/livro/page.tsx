@@ -16,7 +16,7 @@ export default function LivroPage() {
         <div className="grid md:grid-cols-[1fr_2fr] gap-12 items-center">
             <div className="relative">
               <div className="relative aspect-[3/4] w-full max-w-xs mx-auto">
-                <div className="absolute inset-0 -rotate-3 bg-accent/20 rounded-sm shadow-lg" />
+                <div className="absolute inset-0 -rotate-3 bg-primary/20 rounded-sm shadow-lg" />
                 <div className="absolute inset-0 rotate-1 bg-primary/10 rounded-sm shadow-md" />
                 <div className="relative h-full w-full bg-card border border-border rounded-sm shadow-lg flex flex-col items-center justify-center p-8">
                   <BookOpen size={48} className="text-primary mb-4" />
@@ -40,19 +40,19 @@ export default function LivroPage() {
             </div>
 
             <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-accent mb-5">
+              <p className="text-xs uppercase tracking-[0.25em] text-primary mb-5">
                 Livro gratuito
               </p>
               <h1
-                className="text-4xl md:text-5xl text-background leading-[1.1] mb-6"
+                className="text-4xl md:text-5xl text-foreground leading-[1.1] mb-6"
                 style={{ fontFamily: 'var(--font-fraunces)', fontWeight: 500 }}
               >
                 Caminhos do Autoconhecimento
               </h1>
-              <p className="text-lg text-background/70 italic leading-relaxed mb-6">
+              <p className="text-lg text-foreground/70 italic leading-relaxed mb-6">
                 Textos de uma trajetória terapêutica — uma reunião dos meus principais artigos publicados
               </p>
-              <p className="text-base text-background/85 leading-relaxed mb-8">
+              <p className="text-base text-foreground/85 leading-relaxed mb-8">
                 Uma coletânea que reúne os meus principais artigos publicados ao longo de mais de
                 uma década de prática clínica. Organizados por áreas da vida —
                 autoconhecimento, amor, família, saúde, trabalho e

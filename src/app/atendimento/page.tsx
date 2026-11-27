@@ -14,17 +14,17 @@ export default function AtendimentoPage() {
     <div className="flex flex-col">
       {/* Hero com céu estrelado */}
       <PageHero>
-        <p className="text-xs uppercase tracking-[0.25em] text-accent mb-6">
+        <p className="text-xs uppercase tracking-[0.25em] text-primary mb-6">
           Atendimento
         </p>
         <h1
-          className="text-4xl md:text-5xl lg:text-6xl text-background leading-[1.1] mb-8 max-w-3xl"
+          className="text-4xl md:text-5xl lg:text-6xl text-foreground leading-[1.1] mb-8 max-w-3xl"
           style={{ fontFamily: 'var(--font-fraunces)', fontWeight: 500 }}
         >
           Como atuo na
-          <span className="italic text-accent"> caminhada terapêutica.</span>
+          <span className="italic text-primary"> caminhada terapêutica.</span>
         </h1>
-        <div className="space-y-5 text-lg text-background/85 leading-relaxed max-w-3xl">
+        <div className="space-y-5 text-lg text-foreground/85 leading-relaxed max-w-3xl">
           <p>
             Com mais de 30 anos de experiência em psicoterapias de orientação
             junguiana e psicosíntese, meu foco é apoiar você a olhar para a
@@ -34,7 +34,7 @@ export default function AtendimentoPage() {
             energéticas e vivências integrativas, acelerando meus pacientes
             na conquista da saúde física e emocional mais plena.
           </p>
-          <p className="italic text-accent border-l-2 border-accent pl-4">
+          <p className="italic text-primary border-l-2 border-primary pl-4">
             "Não se trata só de parar de sofrer. Trata-se de virar a pessoa
             inteira que você veio ser."
           </p>

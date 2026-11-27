@@ -34,7 +34,7 @@ export default function SaudeMentalPage() {
     <div className="flex flex-col">
       {/* Hero editorial com fundo de céu estrelado */}
       <PageHero>
-        <p className="text-xs uppercase tracking-[0.25em] text-accent mb-6">
+        <p className="text-xs uppercase tracking-[0.25em] text-primary mb-6">
           Publicações
         </p>
         <h1
@@ -42,7 +42,7 @@ export default function SaudeMentalPage() {
           style={{ fontFamily: 'var(--font-fraunces)', fontWeight: 500 }}
         >
           Histórias e reflexões
-          <span className="italic text-accent"> de consultório.</span>
+          <span className="italic text-primary"> de consultório.</span>
         </h1>
         <div className="max-w-3xl space-y-5 text-base md:text-lg text-foreground/85 leading-relaxed">
           <p>

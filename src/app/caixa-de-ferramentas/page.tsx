@@ -34,8 +34,8 @@ export default function CaixaDeFerramentasPage() {
     <div className="flex flex-col">
       <PageHero>
         <div className="flex items-start gap-4 mb-6">
-          <Wrench size={28} className="text-accent mt-1" />
-          <p className="text-xs uppercase tracking-[0.25em] text-accent pt-2">
+          <Wrench size={28} className="text-primary mt-1" />
+          <p className="text-xs uppercase tracking-[0.25em] text-primary pt-2">
             Caixa de Ferramentas
           </p>
         </div>
@@ -44,7 +44,7 @@ export default function CaixaDeFerramentasPage() {
           style={{ fontFamily: 'var(--font-fraunces)', fontWeight: 500 }}
         >
           O que você pode fazer
-          <span className="italic text-accent"> agora.</span>
+          <span className="italic text-primary"> agora.</span>
         </h1>
         <p className="text-lg text-foreground/85 leading-relaxed max-w-2xl">
           Exercícios, técnicas e cuidados que você pode aplicar sozinho —
@@ -64,13 +64,13 @@ export default function CaixaDeFerramentasPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar prática por título, tema ou palavra-chave"
-                className="w-full pl-11 pr-4 py-3 bg-card border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent transition-colors"
+                className="w-full pl-11 pr-4 py-3 bg-card border border-border rounded-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
               />
             </div>
             <select
               value={selectedContext}
               onChange={(e) => setSelectedContext(e.target.value)}
-              className="px-4 py-3 bg-card border border-border rounded-sm text-foreground focus:outline-none focus:border-accent transition-colors"
+              className="px-4 py-3 bg-card border border-border rounded-sm text-foreground focus:outline-none focus:border-primary transition-colors"
             >
               <option value="">Todos os contextos</option>
               {contexts.map((c) => (
@@ -93,7 +93,7 @@ export default function CaixaDeFerramentasPage() {
               </p>
               <button
                 onClick={() => { setQuery(""); setSelectedContext(""); }}
-                className="text-accent hover:underline text-sm"
+                className="text-primary hover:underline text-sm"
               >
                 Limpar filtros
               </button>
@@ -104,7 +104,7 @@ export default function CaixaDeFerramentasPage() {
                 <ArticleCard
                   key={article.slug}
                   article={article}
-                  accent="accent"
+                  accent="primary"
                   prefix="Prática · "
                   hrefPrefix="/caixa-de-ferramentas"
                 />

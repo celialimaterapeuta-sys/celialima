@@ -32,17 +32,17 @@ export default function SobrePage() {
               </div>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-accent mb-6">
+              <p className="text-xs uppercase tracking-[0.25em] text-primary mb-6">
                 Sobre
               </p>
               <h1
-                className="text-4xl md:text-5xl text-background leading-[1.1] mb-8"
+                className="text-4xl md:text-5xl text-foreground leading-[1.1] mb-8"
                 style={{ fontFamily: 'var(--font-fraunces)', fontWeight: 500 }}
               >
                 Célia Lima
-                <span className="block italic text-accent mt-1">Psicoterapeuta</span>
+                <span className="block italic text-primary mt-1">Psicoterapeuta</span>
               </h1>
-              <div className="space-y-5 text-base md:text-lg text-background/85 leading-relaxed">
+              <div className="space-y-5 text-base md:text-lg text-foreground/85 leading-relaxed">
                 <p>
                   Sou psicoterapeuta com mais de 30 anos de prática clínica.
                   Acompanho pessoas em seus processos emocionais com uma escuta
@@ -61,7 +61,7 @@ export default function SobrePage() {
                 <p>
                   Meus artigos condensam vários temas da vida e estão reunidos
                   também no livro{" "}
-                  <em className="text-accent not-italic font-medium">Caminhos do Autoconhecimento</em>.
+                  <em className="text-primary not-italic font-medium">Caminhos do Autoconhecimento</em>.
                   É uma leitura que pode ser um despertador para situações que
                   estejam adormecidas dentro de você, mas que exigem um olhar mais
                   atento e resolutivo. Falar de amor, sobre família, saúde,
