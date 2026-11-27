@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, MessageCircle, BookOpen } from "lucide-react";
 import { HeroStagger, HeroItem, FadeIn } from "@/components/home/motion";
@@ -9,30 +9,30 @@ import {
 } from "@/lib/articles";
 
 /* ---------------------------------------------------------------------------
- * Bento config — 7 contextos + card de citação (8 total)
+ * Bento config â€” 7 contextos + card de citaÃ§Ã£o (8 total)
  *
  * Layout no desktop (grid lg: 4 cols):
- *  Row 1 — Citação Tom Zé     (col-span-4)  · full width
- *  Row 2 — ctx[0] + ctx[1]    (col-span-2 + col-span-2) · featured
- *  Row 3 — ctx[2] + ctx[3]    (col-span-2 + col-span-2) · featured
- *  Row 4 — ctx[4] + ctx[5]    (col-span-2 + col-span-2) · featured
- *  Row 5 — ctx[6] + citação extra (col-span-2 + col-span-2) · featured
+ *  Row 1 â€” CitaÃ§Ã£o Tom ZÃ©     (col-span-4)  Â· full width
+ *  Row 2 â€” ctx[0] + ctx[1]    (col-span-2 + col-span-2) Â· featured
+ *  Row 3 â€” ctx[2] + ctx[3]    (col-span-2 + col-span-2) Â· featured
+ *  Row 4 â€” ctx[4] + ctx[5]    (col-span-2 + col-span-2) Â· featured
+ *  Row 5 â€” ctx[6] + citaÃ§Ã£o extra (col-span-2 + col-span-2) Â· featured
  *
  * Imagem alterna a cada card: direita, esquerda, direita, esquerda, ...
- * No tablet (md: 2 cols): mesma lógica de pares (col-span-1)
+ * No tablet (md: 2 cols): mesma lÃ³gica de pares (col-span-1)
  * No mobile: tudo stacked em 1 col
  * ------------------------------------------------------------------------- */
 
 type BentoCfg = { span: string; featured: boolean };
 
 const bentoConfig: BentoCfg[] = [
-  { span: "lg:col-span-2", featured: true },   // 0 — Dinâmica Familiar
-  { span: "lg:col-span-2", featured: true },   // 1 — Relacionamentos
-  { span: "lg:col-span-2", featured: true },   // 2 — Ansiedade
-  { span: "lg:col-span-2", featured: true },   // 3 — Autocrítica
-  { span: "lg:col-span-2", featured: true },   // 4 — Psicossomáticos
-  { span: "lg:col-span-2", featured: true },   // 5 — Produtividade
-  { span: "lg:col-span-2", featured: true },   // 6 — Espiritualidade
+  { span: "lg:col-span-2", featured: true },   // 0 â€” DinÃ¢mica Familiar
+  { span: "lg:col-span-2", featured: true },   // 1 â€” Relacionamentos
+  { span: "lg:col-span-2", featured: true },   // 2 â€” Ansiedade
+  { span: "lg:col-span-2", featured: true },   // 3 â€” AutocrÃ­tica
+  { span: "lg:col-span-2", featured: true },   // 4 â€” PsicossomÃ¡ticos
+  { span: "lg:col-span-2", featured: true },   // 5 â€” Produtividade
+  { span: "lg:col-span-2", featured: true },   // 6 â€” Espiritualidade
 ];
 
 export default function Home() {
@@ -44,7 +44,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* ===================================================================
-          HERO — imagem de fundo + overlay rico + orbs + fade-in escalonado
+          HERO â€” imagem de fundo + overlay rico + orbs + fade-in escalonado
       =================================================================== */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
@@ -56,13 +56,13 @@ export default function Home() {
             sizes="100vw"
             priority
           />
-          {/* Gradientes em camadas pra profundidade — preserva estrelas
-              (overlay só no topo e na base, meio fica escuro p/ estrelas) */}
+          {/* Gradientes em camadas pra profundidade â€” preserva estrelas
+              (overlay sÃ³ no topo e na base, meio fica escuro p/ estrelas) */}
           <div className="absolute inset-0 bg-gradient-to-b from-background/0 via-background/0 to-background/70" />
           <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-background/15" />
-          {/* Tint lilás-dourado bem sutil */}
+          {/* Tint lilÃ¡s-dourado bem sutil */}
           <div className="absolute inset-0 bg-gradient-to-tr from-primary/8 via-transparent to-accent/6" />
-          {/* Orbs decorativos — luz suave nas extremidades */}
+          {/* Orbs decorativos â€” luz suave nas extremidades */}
           <div
             className="absolute -top-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-primary/12 blur-3xl pointer-events-none"
             aria-hidden="true"
@@ -75,21 +75,21 @@ export default function Home() {
 
         <HeroStagger className="relative mx-auto max-w-4xl px-6 lg:px-8 py-32 md:py-44 text-center">
           <HeroItem className="text-xs uppercase tracking-[0.25em] text-accent mb-6">
-            <p>Psicoterapia · Autoconhecimento</p>
+            <p>Psicoterapia Â· Autoconhecimento</p>
           </HeroItem>
 
-          <HeroItem className="text-5xl md:text-6xl lg:text-7xl text-background leading-[1.05] mb-8">
+          <HeroItem className="text-5xl md:text-6xl lg:text-7xl text-foreground leading-[1.05] mb-8">
             <h1 style={{ fontFamily: "var(--font-fraunces)", fontWeight: 500 }}>
-              Um espaço para
+              Um espaÃ§o para
               <span className="block italic text-accent">pensar a vida</span>
               <span className="block">com mais gentileza.</span>
             </h1>
           </HeroItem>
 
-          <HeroItem className="text-lg md:text-xl text-background/85 leading-relaxed mb-10 max-w-2xl mx-auto">
+          <HeroItem className="text-lg md:text-xl text-foreground/85 leading-relaxed mb-10 max-w-2xl mx-auto">
             <p>
-              Psicoterapia e práticas que conversam com você sobre amor,
-              família, corpo, trabalho e espiritualidade — no ritmo próprio de
+              Psicoterapia e prÃ¡ticas que conversam com vocÃª sobre amor,
+              famÃ­lia, corpo, trabalho e espiritualidade â€” no ritmo prÃ³prio de
               cada jornada.
             </p>
           </HeroItem>
@@ -104,9 +104,9 @@ export default function Home() {
             </Link>
             <Link
               href="/atendimento"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-background/30 text-background bg-background/10 backdrop-blur-sm rounded-full text-sm font-medium transition-all hover:scale-[1.04] active:scale-[0.98] hover:bg-background hover:text-foreground"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-background/30 text-foreground bg-background/10 backdrop-blur-sm rounded-full text-sm font-medium transition-all hover:scale-[1.04] active:scale-[0.98] hover:bg-background hover:text-foreground"
             >
-              Conheça meu trabalho
+              ConheÃ§a meu trabalho
               <ArrowRight size={16} />
             </Link>
           </HeroItem>
@@ -114,7 +114,7 @@ export default function Home() {
       </section>
 
       {/* ===================================================================
-          BENTO GRID — Citação + 7 contextos
+          BENTO GRID â€” CitaÃ§Ã£o + 7 contextos
       =================================================================== */}
       <section className="relative border-b border-border bg-muted/20 overflow-hidden">
         {/* Orbs decorativos de fundo */}
@@ -128,10 +128,10 @@ export default function Home() {
         />
 
         <div className="relative mx-auto max-w-6xl px-6 lg:px-8 py-20 md:py-24">
-          {/* Cabeçalho da seção */}
+          {/* CabeÃ§alho da seÃ§Ã£o */}
           <FadeIn className="mb-12 max-w-2xl">
             <p className="text-xs uppercase tracking-[0.25em] text-primary mb-4">
-              Por onde começar
+              Por onde comeÃ§ar
             </p>
             <h2
               className="text-3xl md:text-4xl text-foreground mb-4"
@@ -140,15 +140,15 @@ export default function Home() {
               O que te trouxe aqui?
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Cada contexto reúne textos e práticas que conversam com uma dor,
-              uma pergunta ou um momento da vida. Comece pela epígrafe — e
+              Cada contexto reÃºne textos e prÃ¡ticas que conversam com uma dor,
+              uma pergunta ou um momento da vida. Comece pela epÃ­grafe â€” e
               escolha o que ressoa.
             </p>
           </FadeIn>
 
           {/* Bento grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-            {/* Card especial: citação do Tom Zé — full width */}
+            {/* Card especial: citaÃ§Ã£o do Tom ZÃ© â€” full width */}
             <FadeIn className="md:col-span-2 lg:col-span-4">
               <div className="glass-card-strong rounded-xl p-8 md:p-12 flex flex-col justify-center relative overflow-hidden h-full min-h-[180px]">
                 <span
@@ -162,13 +162,13 @@ export default function Home() {
                   className="text-xl md:text-3xl text-foreground leading-relaxed italic relative z-10 max-w-4xl"
                   style={{ fontFamily: "var(--font-fraunces)", fontWeight: 500 }}
                 >
-                  Ao persistirem os médicos, os sintomas deverão ser consultados.
+                  Ao persistirem os mÃ©dicos, os sintomas deverÃ£o ser consultados.
                 </p>
                 <p
                   className="text-sm md:text-base text-muted-foreground italic mt-4 relative z-10"
                   style={{ fontFamily: "var(--font-fraunces)", fontWeight: 400 }}
                 >
-                  &mdash; Tom Zé
+                  &mdash; Tom ZÃ©
                 </p>
               </div>
             </FadeIn>
@@ -176,7 +176,7 @@ export default function Home() {
             {/* Cards de contexto (bento) */}
             {contexts.map((ctx, i) => {
               const cfg = bentoConfig[i] ?? { span: "lg:col-span-1", featured: false };
-              // Alterna lado da imagem nos cards featured — espelhamento visual
+              // Alterna lado da imagem nos cards featured â€” espelhamento visual
               const imgRight = i % 2 === 0;
 
               return (
@@ -185,7 +185,7 @@ export default function Home() {
                     href={`/contextos/${ctx.slug}`}
                     className="group glass-card lift-on-hover rounded-xl overflow-hidden flex flex-col md:flex-row h-full min-h-[260px] block"
                   >
-                    {/* Imagem (à direita ou à esquerda, alternando) */}
+                    {/* Imagem (Ã  direita ou Ã  esquerda, alternando) */}
                     <div
                       className={`relative flex-shrink-0 ${
                         cfg.featured
@@ -215,7 +215,7 @@ export default function Home() {
                       />
                     </div>
 
-                    {/* Conteúdo */}
+                    {/* ConteÃºdo */}
                     <div
                       className={`flex-1 p-5 md:p-6 flex flex-col justify-center ${
                         imgRight ? "md:order-1" : "md:order-2"
@@ -245,7 +245,7 @@ export default function Home() {
       </section>
 
       {/* ===================================================================
-          ARTIGO DA SEMANA + PRÁTICA COERENTE
+          ARTIGO DA SEMANA + PRÃTICA COERENTE
       =================================================================== */}
       {artigoDaSemana && (
         <section className="relative border-b border-border overflow-hidden">
@@ -256,25 +256,25 @@ export default function Home() {
           <div className="relative mx-auto max-w-6xl px-6 lg:px-8 py-20 md:py-24">
             <FadeIn>
               <p className="text-xs uppercase tracking-[0.25em] text-primary mb-4">
-                Publicação da semana
+                PublicaÃ§Ã£o da semana
               </p>
               <h2
                 className="text-3xl md:text-4xl text-foreground mb-12"
                 style={{ fontFamily: "var(--font-fraunces)", fontWeight: 500 }}
               >
-                Para começar a ler.
+                Para comeÃ§ar a ler.
               </h2>
             </FadeIn>
 
             <div className="grid md:grid-cols-2 gap-8">
-              {/* Artigo da semana — glass card forte (texto longo) */}
+              {/* Artigo da semana â€” glass card forte (texto longo) */}
               <FadeIn delay={0.05}>
                 <Link
                   href={`/saude-mental/${artigoDaSemana.slug}`}
                   className="group glass-card-strong lift-on-hover rounded-xl block p-8 h-full"
                 >
                   <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">
-                    Publicação · {artigoDaSemana.contextLabels[0]}
+                    PublicaÃ§Ã£o Â· {artigoDaSemana.contextLabels[0]}
                   </p>
                   <h3
                     className="text-2xl md:text-3xl text-foreground mb-4 group-hover:text-primary transition-colors leading-snug"
@@ -291,7 +291,7 @@ export default function Home() {
                 </Link>
               </FadeIn>
 
-              {/* Prática coerente — verde sálvia com tratamento glass */}
+              {/* PrÃ¡tica coerente â€” verde sÃ¡lvia com tratamento glass */}
               {praticaCoerente && (
                 <FadeIn delay={0.12}>
                   <Link
@@ -300,7 +300,7 @@ export default function Home() {
                     style={{ boxShadow: "0 10px 30px -14px rgb(212 165 116 / 0.25)" }}
                   >
                     <p className="text-xs uppercase tracking-[0.2em] text-accent mb-3">
-                      Da Caixa de Ferramentas · para fazer agora
+                      Da Caixa de Ferramentas Â· para fazer agora
                     </p>
                     <h3
                       className="text-2xl md:text-3xl text-foreground mb-4 group-hover:text-accent transition-colors leading-snug"
@@ -312,7 +312,7 @@ export default function Home() {
                       {praticaCoerente.summary}
                     </p>
                     <div className="mt-auto flex items-center gap-3 text-xs text-muted-foreground">
-                      <span>{praticaCoerente.readTime} min de prática</span>
+                      <span>{praticaCoerente.readTime} min de prÃ¡tica</span>
                     </div>
                   </Link>
                 </FadeIn>
@@ -332,7 +332,7 @@ export default function Home() {
         />
         <div className="relative mx-auto max-w-6xl px-6 lg:px-8 py-16 md:py-20">
           <div className="grid md:grid-cols-2 gap-8">
-            {/* Card do livro — glass card leve */}
+            {/* Card do livro â€” glass card leve */}
             <FadeIn>
               <Link
                 href="/livro"
@@ -346,8 +346,8 @@ export default function Home() {
                   Caminhos do Autoconhecimento
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                  Uma reunião dos meus principais artigos publicados ao longo de
-                  mais de uma década de prática clínica. Download gratuito.
+                  Uma reuniÃ£o dos meus principais artigos publicados ao longo de
+                  mais de uma dÃ©cada de prÃ¡tica clÃ­nica. Download gratuito.
                 </p>
                 <p className="inline-flex items-center gap-1 text-xs text-primary">
                   Baixar PDF gratuito <ArrowRight size={12} />
@@ -355,7 +355,7 @@ export default function Home() {
               </Link>
             </FadeIn>
 
-            {/* Card WhatsApp — terracota sólido com orb decorativo */}
+            {/* Card WhatsApp â€” terracota sÃ³lido com orb decorativo */}
             <FadeIn
               delay={0.08}
               className="relative rounded-xl p-8 bg-primary text-primary-foreground overflow-hidden"
@@ -373,8 +373,8 @@ export default function Home() {
                   A leitura abriu alguma pergunta?
                 </h3>
                 <p className="text-sm text-primary-foreground/90 leading-relaxed mb-5">
-                  Se algum texto tocou algo que você quer explorar com mais
-                  atenção, considere uma conversa inicial. Sem compromisso, sem
+                  Se algum texto tocou algo que vocÃª quer explorar com mais
+                  atenÃ§Ã£o, considere uma conversa inicial. Sem compromisso, sem
                   pressa.
                 </p>
                 <Link
@@ -392,3 +392,4 @@ export default function Home() {
     </div>
   );
 }
+
