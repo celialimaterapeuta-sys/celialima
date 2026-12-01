@@ -4,9 +4,12 @@ import { ArrowRight, MessageCircle, BookOpen } from "lucide-react";
 import { HeroStagger, HeroItem, FadeIn } from "@/components/home/motion";
 import {
   contexts,
-  getRecentArtigos,
+  getArtigos,
   getPraticasRelacionadas,
 } from "@/lib/articles";
+
+// Revezamento: a home renderiza a cada visita para sortear um artigo diferente
+export const dynamic = "force-dynamic";
 
 /* ---------------------------------------------------------------------------
  * Bento config — 7 contextos + card de citação (8 total)
@@ -70,7 +73,12 @@ function EnfaseDuasPalavras({
 }
 
 export default function Home() {
-  const artigoDaSemana = getRecentArtigos(1)[0];
+  // Sorteia um artigo aleatório do pool a cada visita (revezamento)
+  const todosArtigos = getArtigos();
+  const artigoDaSemana =
+    todosArtigos.length > 0
+      ? todosArtigos[Math.floor(Math.random() * todosArtigos.length)]
+      : undefined;
   const praticaCoerente = artigoDaSemana
     ? getPraticasRelacionadas(artigoDaSemana, 1)[0]
     : undefined;
@@ -290,7 +298,7 @@ export default function Home() {
           <div className="relative mx-auto max-w-6xl px-6 lg:px-8 py-20 md:py-24">
             <FadeIn>
               <p className="text-xs uppercase tracking-[0.25em] text-primary mb-4">
-                Publicação da semana
+                Leitura sugerida
               </p>
               <EnfaseDuasPalavras
                 as="h2"
